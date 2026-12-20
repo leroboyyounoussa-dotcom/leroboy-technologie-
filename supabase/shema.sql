@@ -28,6 +28,4 @@ create table if not exists public.users (
 -- Protection de la table
 alter table public.users enable row level security;
 
--- Aucune lecture ou écriture publique autorisée.
--- Le serveur utilisera une clé privée conservée dans Vercel.
--- Ne jamais mettre cette clé dans index.html.
+
