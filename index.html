@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>LERO BOY TECHNOLOGIE</title>
+  <style>
+    :root {
+      --gold: #e5a900;
+      --orange: #f28c00;
+      --black: #171717;
+      --muted: #777;
+      --bg: #f6f6f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .screen {
+      min-height: 100vh;
+      padding: 22px 16px 90px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .brand {
+      text-align: center;
+      padding: 30px 10px 20px;
+    }
+    .logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #171717, #444);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: 900;
+      margin: auto auto 14px;
+      border: 2px solid var(--gold);
+    }
+    h1 { font-size: 23px; margin: 8px 0; }
+    h2 { font-size: 20px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .panel {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 20px #0000000a;
+      margin: 14px 0;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 14px 0 7px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 11px;
+      outline: none;
+      background: white;
+    }
+    input:focus { border-color: var(--orange); }
+    .primary {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--black);
+      color: white;
+      padding: 15px;
+      font-weight: bold;
+      margin-top: 18px;
+      min-height: 48px;
+    }
+    .primary span { color: var(--gold); }
+    .link {
+      border: 0;
+      background: transparent;
+      color: #a66c00;
+      padding: 14px 4px;
+      font-weight: bold;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 18px;
+    }
+    .small-logo {
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .small-logo span { color: var(--orange); }
+    .banner {
+      background: linear-gradient(120deg, #171717, #383838);
+      color: white;
+      border-radius: 20px;
+      padding: 25px 20px;
+      margin: 12px 0 20px;
+    }
+    .banner strong { color: var(--gold); }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .category {
+      background: white;
+      padding: 17px 8px;
+      text-align: center;
+      border-radius: 14px;
+      font-size: 13px;
+      border: 1px solid #eee;
+    }
+    .category b {
+      display: block;
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .product {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .product-img {
+      height: 115px;
+      background: #eee;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+    }
+    .product-info { padding: 12px; }
+    .product-info p { margin: 6px 0; font-size: 13px; }
+    .price { font-weight: 900; color: #a66c00; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-around;
+      padding: 9px 2px calc(9px + env(safe-area-inset-bottom));
+      z-index: 5;
+    }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: #777;
+      font-size: 11px;
+      padding: 5px 7px;
+      min-width: 54px;
+    }
+    .nav-btn b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .nav-btn.active { color: #b77900; font-weight: bold; }
+    .notice {
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff5d8;
+      color: #765000;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .profile-row {
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .avatar {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: #222;
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INSCRIPTION -->
+  <section id="registerScreen" class="screen">
+    <div class="brand">
+      <div class="logo">LB</div>
+      <h1>LERO BOY <span style="color:#d18b00">TECHNOLOGIE</span></h1>
+      <p class="muted">Bienvenue ! Crée ton compte pour commencer.</p>
+    </div>
+    <div class="panel">
+      <h2>Créer un compte</h2>
+      <form id="registerForm">
+        <label for="fullName">Nom complet</label>
+        <input id="fullName" required autocomplete="name" placeholder="Ton nom complet">
+
+        <label for="email">Adresse Gmail</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="exemple@gmail.com">
+
+        <label for="phone">Numéro de téléphone</label>
+        <input id="phone" type="tel" required placeholder="+227...">
+
+        <label for="city">Ville</label>
+        <input id="city" required placeholder="Exemple : Niamey">
+
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8 caractères minimum">
+
+        <label for="pin">Code personnel à 4 chiffres</label>
+        <input id="pin" type="password" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Code à 4 chiffres">
+
+        <div class="notice" style="margin-top:14px">
+          La vérification Gmail sera activée dans la prochaine étape.
+          Ne réutilise pas ton mot de passe habituel sur cette maquette.
+        </div>
+        <button class="primary" type="submit">CRÉER MON COMPTE</button>
+      </form>
+      <p style="text-align:center">Tu as déjà un compte ?</p>
+      <button class="link" onclick="showScreen('loginScreen')">Se connecter</button>
+    </div>
+  </section>
+
+  <!-- CONNEXION -->
+  <section id="loginScreen" class="screen hidden">
+    <div class="brand">
+      <div class="logo">LB</div>
+      <h1>Connexion</h1>
+      <p class="muted">Content de te revoir !</p>
+    </div>
+    <div class="panel">
+      <form id="loginForm">
+        <label for="loginEmail">Adresse Gmail</label>
+        <input id="loginEmail" type="email" required placeholder="Ton Gmail">
+        <label for="loginPassword">Mot de passe</label>
+        <input id="loginPassword" type="password" required placeholder="Ton mot de passe">
+        <button class="primary" type="submit">SE CONNECTER</button>
+      </form>
+      <button class="link" onclick="showScreen('registerScreen')">Créer un compte</button>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+  <section id="appScreen" class="screen hidden">
+    <div class="topbar">
+      <div class="small-logo">LERO BOY <span>TECHNOLOGIE</span></div>
+      <div>🔔</div>
+    </div>
+
+    <main id="homePage">
+      <p class="muted" id="welcomeText">Bienvenue !</p>
+      <div class="banner">
+        <h2>La technologie à portée de main.</h2>
+        <p>Découvre, partage et échange avec la communauté.</p>
+        <strong>LERO BOY TECHNOLOGIE</strong>
+      </div>
+
+      <h2>Catégories</h2>
+      <div class="categories">
+        <div class="category"><b>📱</b>Téléphones</div>
+        <div class="category"><b>💻</b>Informatique</div>
+        <div class="category"><b>🎓</b>Formation</div>
+        <div class="category"><b>🛍️</b>Boutique</div>
+        <div class="category"><b>🎬</b>Vidéos</div>
+        <div class="category"><b>📰</b>Actualités</div>
+      </div>
+
+      <h2 style="margin-top:25px">Découvrir</h2>
+      <div class="products">
+        <div class="product">
+          <div class="product-img">📱</div>
+          <div class="product-info">
+            <p><b>Téléphones</b></p>
+            <p class="muted">Exemple de catégorie</p>
+          </div>
+        </div>
+        <div class="product">
+          <div class="product-img">💻</div>
+          <div class="product-info">
+            <p><b>Ordinateurs</b></p>
+            <p class="muted">Exemple de catégorie</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="cartPage" class="hidden">
+      <h2>🛒 Mon panier</h2>
+      <div class="panel">Ton panier est vide pour le moment.</div>
+    </main>
+
+    <main id="videosPage" class="hidden">
+      <h2>🎬 Vidéos</h2>
+      <div class="panel">
+        <p>Les vidéos de la communauté apparaîtront ici.</p>
+        <p class="muted">La publication vidéo sera ajoutée dans une prochaine étape.</p>
+      </div>
+    </main>
+
+    <main id="messagesPage" class="hidden">
+      <h2>💬 Messages</h2>
+      <div class="panel">Ta boîte de réception est vide.</div>
+    </main>
+
+    <main id="profilePage" class="hidden">
+      <h2>👤 Mon profil</h2>
+      <div class="panel">
+        <div class="avatar" id="avatarLetter">U</div>
+        <h2 id="profileName">Utilisateur</h2>
+        <p class="muted" id="profilePseudo">@utilisateur</p>
+        <div class="profile-row" id="profileEmail"></div>
+        <div class="profile-row" id="profilePhone"></div>
+        <div class="profile-row" id="profileCity"></div>
+        <button id="ownerButton" class="primary hidden" onclick="openOwnerArea()">ESPACE PROPRIÉTAIRE</button>
+        <button class="primary" onclick="logout()">SE DÉCONNECTER</button>
+      </div>
+    </main>
+
+    <main id="ownerPage" class="hidden">
+      <h2>🔐 Espace propriétaire</h2>
+      <div class="notice">
+        Cette page est une interface provisoire. Elle ne protège pas encore les données.
+        La vraie authentification sera mise en place côté serveur.
+      </div>
+      <div class="panel">
+        <h3>Tableau de bord</h3>
+        <p>Gestion des utilisateurs : à connecter</p>
+        <p>Gestion des publications : à connecter</p>
+        <p>Gestion des messages : à connecter</p>
+        <button class="primary" onclick="navigate('profile')">Retour au profil</button>
+      </div>
+    </main>
+  </section>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-btn active" onclick="navigate('home')"><b>⌂</b>Accueil</button>
+    <button class="nav-btn" onclick="navigate('cart')"><b>🛒</b>Panier</button>
+    <button class="nav-btn" onclick="navigate('videos')"><b>▶</b>Vidéos</button>
+    <button class="nav-btn" onclick="navigate('messages')"><b>✉</b>Messages</button>
+    <button class="nav-btn" onclick="navigate('profile')"><b>👤</b>Profil</button>
+  </nav>
+
+  <script>
+    const OWNER_EMAIL = "leroboyyounoussa@gmail.com";
+    const pages = ["home", "cart", "videos", "messages", "profile", "owner"];
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      document.getElementById("bottomNav").classList.toggle("hidden", id !== "appScreen");
+    }
+
+    function navigate(page) {
+      pages.forEach(name => {
+        const el = document.getElementById(name + "Page");
+        if (el) el.classList.toggle("hidden", name !== page);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", ["home","cart","videos","messages","profile"][i] === page);
+      });
+    }
+
+    function loadProfile(user) {
+      document.getElementById("welcomeText").textContent =
+        "Bienvenue " + user.name + " · " + user.city;
+      document.getElementById("profileName").textContent = user.name;
+      document.getElementById("profilePseudo").textContent =
+        "@" + user.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      document.getElementById("avatarLetter").textContent =
+        user.name.charAt(0).toUpperCase();
+      document.getElementById("profileEmail").textContent = "Gmail : " + user.email;
+      document.getElementById("profilePhone").textContent = "Téléphone : " + user.phone;
+      document.getElementById("profileCity").textContent = "Ville : " + user.city;
+
+      document.getElementById("ownerButton").classList.toggle(
+        "hidden", user.email.toLowerCase() !== OWNER_EMAIL
+      );
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = {
+        name: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim().toLowerCase(),
+        phone: document.getElementById("phone").value.trim(),
+        city: document.getElementById("city").value.trim()
+      };
+      if (!user.email.endsWith("@gmail.com")) {
+        alert("Entre une adresse Gmail valide.");
+        return;
+      }
+      if (user.email === OWNER_EMAIL) {
+        alert("La vérification propriétaire sera gérée par le serveur.");
+      }
+      sessionStorage.setItem("demoUser", JSON.stringify(user));
+      loadProfile(user);
+      showScreen("appScreen");
+      navigate("home");
+      alert("Compte de démonstration créé. La vérification Gmail reste à installer.");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const saved = sessionStorage.getItem("demoUser");
+      if (!saved) {
+        alert("Aucun compte de démonstration dans cette session. Crée un compte d'abord.");
+        return;
+      }
+      const user = JSON.parse(saved);
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      if (email !== user.email) {
+        alert("Adresse Gmail incorrecte pour cette session de démonstration.");
+        return;
+      }
+      loadProfile(user);
+      showScreen("appScreen");
+      navigate("home");
+    });
+
+    function openOwnerArea() {
+      const user = JSON.parse(sessionStorage.getItem("demoUser") || "null");
+      if (!user || user.email !== OWNER_EMAIL) {
+        alert("Accès non autorisé.");
+        return;
+      }
+      navigate("owner");
+    }
+
+    function logout() {
+      sessionStorage.removeItem("demoUser");
+      showScreen("loginScreen");
+    }
+
+    const existingUser = sessionStorage.getItem("demoUser");
+    if (existingUser) {
+      loadProfile(JSON.parse(existingUser));
+      showScreen("appScreen");
+      navigate("home");
+    } else {
+      showScreen("registerScreen");
+    }
+  </script>
+</body>
+</html>
